@@ -129,7 +129,19 @@
                     </div>
                     
                     {% else %}
-                    <p>Your bank officer account is pending approval by the admin. Please contact the administrator for access.</p>
+                    <p>Your bank officer account is pending approval by the admin. You will gain full access to the bank officer dashboard once approved.</p>
+                    
+                    <ul class="info-list">
+                        <li><i class="bi bi-check-circle"></i> Wait for admin to review and approve your registration</li>
+                        <li><i class="bi bi-check-circle"></i> Once approved, you can access the dashboard</li>
+                        <li><i class="bi bi-check-circle"></i> You'll be able to verify farmer NID cards and manage loans</li>
+                    </ul>
+                    
+                    <div class="mt-4">
+                        <a href="{% url 'logout' %}" class="logout-btn">
+                            <i class="bi bi-box-arrow-left me-2"></i>Logout
+                        </a>
+                    </div>
                     {% endif %}
                 </div>
             </div>

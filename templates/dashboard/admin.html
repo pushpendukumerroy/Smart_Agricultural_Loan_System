@@ -225,6 +225,7 @@
                                 <th>Type</th>
                                 <th>Amount</th>
                                 <th>Status</th>
+                                <th>Actions</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -240,6 +241,22 @@
                                         <span class="badge bg-success">{{ loan.status }}</span>
                                     {% else %}
                                         <span class="badge bg-danger">{{ loan.status }}</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if loan.status == 'Pending' %}
+                                        <a href="{% url 'approve_loan' loan.id %}" class="btn btn-sm btn-success" title="Approve">
+                                            <i class="bi bi-check-lg"></i>
+                                        </a>
+                                        <a href="{% url 'reject_loan' loan.id %}" class="btn btn-sm btn-danger" title="Reject">
+                                            <i class="bi bi-x-lg"></i>
+                                        </a>
+                                    {% elif loan.status == 'Approved' %}
+                                        <a href="{% url 'record_repayment_by_officer' loan.id %}" class="btn btn-sm btn-primary" title="Record Repayment">
+                                            <i class="bi bi-cash-stack"></i> Repay
+                                        </a>
+                                    {% else %}
+                                        <span class="text-muted">-</span>
                                     {% endif %}
                                 </td>
                             </tr>
